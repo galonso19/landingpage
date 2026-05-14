@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especial Día de la Madre | SubliMoments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff758f;
+            --primary-dark: #c9184a;
+            --secondary: #ffb3c1;
+            --accent: #d4af37; 
+            --bg-light: #fff5f6;
+            --text-dark: #4a4a4a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- BOTONES --- */
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; transition: var(--transition); cursor: pointer; border: none; text-align: center; }
+        .btn-primary { background-color: var(--primary); color: var(--white); box-shadow: 0 4px 15px rgba(255, 117, 143, 0.4); }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-3px); }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 2000; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* --- HEADER --- */
+        header { background: rgba(255, 255, 255, 0.95); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+
+        /* --- HERO --- */
+        .hero { height: 80vh; display: flex; align-items: center; background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=1920') center/cover; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); color: var(--primary-dark); margin-bottom: 20px; }
+        
+        /* --- COUNTDOWN SECTION --- */
+        .promo-banner { background: var(--primary-dark); color: white; padding: 40px 0; text-align: center; }
+        .countdown-container { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .count-item { background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; min-width: 80px; border: 1px solid var(--accent); }
+        .count-item span { display: block; font-size: 2rem; font-weight: 700; }
+        .count-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- PRODUCTOS --- */
+        .section-padding { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); position: relative; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-10px); }
+        .badge { position: absolute; top: 15px; right: 15px; background: var(--accent); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; z-index: 10; }
+        .product-img { height: 250px; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .product-info { padding: 20px; text-align: center; }
+        .price { margin: 15px 0; }
+        .new-price { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); }
+        
+        /* BARRA DE STOCK */
+        .stock-bar { height: 8px; background: #eee; border-radius: 10px; margin: 15px 0; position: relative; overflow: hidden; }
+        .stock-progress { position: absolute; height: 100%; background: var(--accent); width: 75%; transition: width 1s ease-in-out; }
+
+        /* --- FAQ (DETAILS) --- */
+        .faq-box { max-width: 700px; margin: 0 auto; }
+        details { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        summary { font-weight: 700; list-style: none; display: flex; justify-content: space-between; }
+        summary::after { content: '→'; color: var(--primary); transition: 0.3s; }
+        details[open] summary::after { transform: rotate(90deg); }
+
+        /* --- CONTACTO --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+
+        footer { background: #222; color: white; padding: 40px 0; text-align: center; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .countdown-container { gap: 10px; }
+            .count-item { min-width: 60px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/tu-numero" class="whatsapp-float" target="_blank">📱</a>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">SubliMoments ✨</div>
+                <ul class="nav-links">
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#proceso">Cómo pedir</a></li>
+                    <li><a href="#contacto" class="btn btn-primary">Pedir Hoy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Regalos que Mamá <br>llevará en el corazón</h1>
+            <p>Sublimación de alta calidad en tazas, almohadas y más. ¡Personaliza tu amor!</p>
+            <br>
+            <a href="#ofertas" class="btn btn-primary">Ver Catálogo de Mayo</a>
+        </div>
+    </section>
+
+    <section class="promo-banner">
+        <div class="container">
+            <h3>⏳ ¡LA OFERTA TERMINA PRONTO!</h3>
+            <p>Aprovecha los descuentos antes del cierre de pedidos para el 10 de mayo.</p>
+            <div class="countdown-container">
+                <div class="count-item"><span id="days">00</span><div class="count-label">Días</div></div>
+                <div class="count-item"><span id="hours">00</span><div class="count-label">Horas</div></div>
+                <div class="count-item"><span id="minutes">00</span><div class="count-label">Min</div></div>
+                <div class="count-item"><span id="seconds">00</span><div class="count-label">Seg</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="ofertas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Promociones</h2>
+                <p>Hechos con amor y precisión</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge">-30% HOY</span>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1517256011273-072931295221?auto=format&fit=crop&q=80&w=600" alt="Taza">
+                    </div>
+                    <div class="product-info">
+                        <h3>Combo Taza + Llavero</h3>
+                        <div class="price">
+                            <span style="text-decoration: line-through; color: #999;">$18.00</span>
+                            <span class="new-price">$12.50</span>
+                        </div>
+                        <p><small>⏳ Solo quedan 8 disponibles</small></p>
+                        <div class="stock-bar"><div class="stock-progress" style="width: 85%;"></div></div>
+                        <a href="https://wa.me/tu-numero" class="btn btn-primary" style="width: 100%;">Apartar por WhatsApp</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="badge">MÁS VENDIDO</span>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&q=80&w=600" alt="Almohada">
+                    </div>
+                    <div class="product-info">
+                        <h3>Almohada Mágica</h3>
+                        <div class="price">
+                            <span class="new-price">$15.99</span>
+                        </div>
+                        <p><small>🔥 24 personas están viendo esto</small></p>
+                        <div class="stock-bar"><div class="stock-progress" style="width: 40%; background: #ff4d6d;"></div></div>
+                        <a href="https://wa.me/tu-numero" class="btn btn-primary" style="width: 100%;">Personalizar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-title"><h2>Dudas Frecuentes</h2></div>
+            <div class="faq-box">
+                <details>
+                    <summary>¿Cuál es el tiempo de entrega?</summary>
+                    <p>Para el Día de la Madre, entregamos en 24-48 horas. Recomendamos pedir antes del 8 de mayo.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo lavar las tazas en lavavajillas?</summary>
+                    <p>¡Sí! Utilizamos tintas premium que resisten altas temperaturas y cientos de lavadas.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2>¿Tienes una idea especial?</h2>
+                    <p>Escríbenos y nuestro equipo de diseño te ayudará a crear el regalo perfecto para mamá.</p>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li>📍 Calle Principal #123, Local A</li>
+                        <li>📞 +1 234 567 890</li>
+                        <li>✉️ contacto@sublimoments.com</li>
+                    </ul>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow);">
+                    <form>
+                        <div class="form-group"><input type="text" placeholder="Tu Nombre"></div>
+                        <div class="form-group"><input type="email" placeholder="Correo Electrónico"></div>
+                        <div class="form-group"><textarea rows="4" placeholder="¿Qué producto deseas personalizar?"></textarea></div>
+                        <button class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SubliMoments ✨ | Detalles que perduran</p>
+    </footer>
+
+    <script>
+        // Lógica simple para el contador
+        const targetDate = new Date("May 10, 2026 00:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".countdown-container").innerHTML = "¡PROMOCIÓN FINALIZADA!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
